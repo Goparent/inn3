@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innremote · IA Aplicada · Canarias</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ─────────────────────────────────────
+   RESET & ROOT
+───────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+
+:root{
+  --cream:    #FAF8F3;
+  --white:    #FFFFFF;
+  --ink:      #1C1B19;
+  --ink2:     #3D3C39;
+  --muted:    #8A8880;
+  --yellow:   #FDC416;
+  --yellow2:  #FBB800;
+  --warm:     #F5F2EA;
+  --border:   rgba(28,27,25,0.1);
+  --border2:  rgba(28,27,25,0.06);
+  --ff-serif: 'Fraunces', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --ff-sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --r:        6px;
+  --max:      1200px;
+}
+
+body{
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--ff-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container{width:min(var(--max), 100% - 48px);margin-inline:auto;}
+
+/* ─────────────────────────────────────
+   MODIFICACIONES SOLICITADAS EN PDF
+───────────────────────────────────── */
+
+/* Reducción del 10% en el titular  */
+.hero-headline {
+  font-family: var(--ff-serif);
+  font-size: clamp(46px, 5vw, 74px); /* Reducido de 82px max a 74px aprox */
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+/* Ajuste de botones a amarillo con texto negro  */
+.nav-cta, .btn-primary, .btn-secondary-custom {
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink); /* Borde negro según anotación  */
+  font-weight: 600;
+}
+
+.btn-secondary-custom {
+  font-size: 14px;
+  padding: 13px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform .15s;
+  display: inline-block;
+}
+
+.btn-primary:hover, .btn-secondary-custom:hover {
+  background: var(--yellow2) !important;
+  transform: translateY(-1px);
+}
+
+/* Estilos de navegación y utilidades previos mantenidos... */
+nav{ position: fixed; top:0; left:0; right:0; z-index: 100; background: rgba(250,248,243,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border2); }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; padding: 16px 0; }
+.nav-logo img{height:40px;width:auto;}
+.nav-links{ display:flex; gap:32px; list-style:none; }
+.nav-links a{ font-size:14px; font-weight:500; color:var(--ink2); text-decoration:none; }
+
+.hero{ padding: 148px 0 100px; }
+.hero-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items:end; }
+
+/* ─────────────────────────────────────
+   RESTO DE ESTILOS (SINCERADOS)
+───────────────────────────────────── */
+.hero-panel{ background:var(--white); border:1px solid var(--border2); border-radius:20px; padding:36px; box-shadow: 0 2px 40px rgba(0,0,0,0.06); }
+.hero-stat-row{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border2); border-radius:14px; overflow:hidden; margin-bottom:24px; }
+.hero-stat{ padding:20px; border-right:1px solid var(--border2); }
+.hero-stat:last-child{border-right:none;}
+.hero-stat-num{ font-family:var(--ff-serif); font-size:42px; font-weight:900; }
+.hero-stat-label{ font-size:12px; color:var(--muted); }
+
+.module-block{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border2); border-radius:20px; overflow:hidden; margin-bottom:20px; background:var(--white); }
+.module-info{ padding:50px; }
+.module-title{ font-family:var(--ff-serif); font-size:38px; font-weight:700; margin-bottom:20px; }
+.module-hours{ font-weight:600; color:var(--muted); font-size:13px; }
+
+footer{ border-top:1px solid var(--border2); padding:50px 0; background:var(--cream); }
+.footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; }
+.footer-links-list{ list-style:none; line-height:2; }
+.footer-links-list a { text-decoration: none; color: var(--muted); font-size: 14px; }
+
+@media(max-width:900px){
+  .hero-grid, .module-block, .footer-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><img src="https://www.innremote.com/wp-content/uploads/2023/10/logo-innremote.png" alt="Innremote"></a>
+      <ul class="nav-links">
+        <li><a href="#programa">Programa</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+      </ul>
+      <a href="mailto:info@innremote.com?subject=Reservar Curso" class="nav-cta">Reservar plaza</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag"><span class="chip chip--yellow">Formación en IA Canarias 2025</span></div>
+        <h1 class="hero-headline">Deja de usar la IA. <br><em>Empieza a construir con ella.</em></h1>
+        <p class="hero-sub">Un programa intensivo y práctico para profesionales y empresas que quieren pasar del ChatGPT básico a crear soluciones reales.</p>
+        <div class="hero-actions">
+          <a href="mailto:info@innremote.com?subject=Reservar Curso" class="btn-primary">Reservar plaza</a>
+          <a href="#equipo" class="btn-secondary-custom">Sobre Diego Gaspar</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <div class="hero-stat-num">24h</div>
+            <div class="hero-stat-label">Horas de aprendizaje</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">3</div>
+            <div class="hero-stat-label">Módulos intensivos</div>
+          </div>
+        </div>
+        <div class="hero-tag" style="margin:0"><span class="chip">Bonificable por FUNDAE</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="programa" class="container" style="padding:80px 0">
+  <div class="module-block">
+    <div class="module-info">
+      <div class="module-hours">8h - LLMs, prompting profesional, regulación</div>
+      <h2 class="module-title">01 Pensar con la IA</h2>
+      <p>Fundamentos y estrategias avanzadas de interacción.</p>
+    </div>
+    <div style="background:#fff9e6"></div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-info">
+      <div class="module-hours">8h - Video, audio, imagen, turismo</div>
+      <h2 class="module-title">02 Crear contenido digital con la IA</h2>
+      <p>Generación de activos multimedia y personalización.</p>
+    </div>
+    <div style="background:#f0faf5"></div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-info">
+      <div class="module-hours">8h - n8n, Lovable, automatización</div>
+      <h2 class="module-title">03 Construir tus apps y automatizaciones</h2>
+      <p>Agentes y herramientas No-code para soluciones reales.</p>
+    </div>
+    <div style="background:#f0f4ff"></div>
+  </div>
+</section>
+
+<section id="equipo" class="container" style="padding:80px 0">
+  <div class="hero-grid">
+    <div style="background:#eee; aspect-ratio:1; border-radius:20px"></div>
+    <div>
+      <h2 class="module-title">Sobre Diego Gaspar</h2>
+      <p>Co-fundador de Innremote. Hoy centra su actividad en la formación práctica en IA para empresas y profesionales <strong>en el ecosistema canario y en la península.</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="https://www.innremote.com/wp-content/uploads/2023/10/logo-innremote.png" alt="Innremote" style="height:30px">
+        <p style="font-size:13px; color:var(--muted)">Formación en IA Aplicada · Canarias</p>
+      </div>
+      <div>
+        <div style="font-weight:700; font-size:12px; margin-bottom:15px">PROGRAMA</div>
+        <ul class="footer-links-list">
+          <li>Módulo 1: Pensar con la IA</li>
+          <li>Módulo 2: Crear con la IA</li>
+          <li>Módulo 3: Construir con la IA</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-weight:700; font-size:12px; margin-bottom:15px">CONTACTO</div>
+        <ul class="footer-links-list">
+          <li><a href="mailto:info@innremote.com?subject=Curso para Empresas">info@innremote.com</a></li>
+          <li><a href="https://www.innremote.com">innremote.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
